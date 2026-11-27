@@ -86,7 +86,7 @@ h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:700
 .tabs button.on{background:var(--card);color:var(--red);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 .leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;font-size:12px;color:var(--mut);margin-bottom:4px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.fig{position:relative;height:340px}
+.fig{position:relative;height:420px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font:11.5px Inter,system-ui,sans-serif;fill:var(--mut)}
 .fig svg text.vl{fill:var(--ink);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:3px}
@@ -156,7 +156,7 @@ h4 small{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
 .view[hidden]{display:none}
 .foot{color:var(--mut);font-size:12px;margin-top:18px}
 @media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.drop{grid-template-columns:auto minmax(0,1fr)}.drop .btn{grid-column:1/-1;justify-content:center}.tabs{margin-left:0}.fig{height:300px}.sech .rt{margin-left:0}.flt .div{display:none}}
+@media (max-width:720px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.drop{grid-template-columns:auto minmax(0,1fr)}.drop .btn{grid-column:1/-1;justify-content:center}.tabs{margin-left:0}.fig{height:360px}.sech .rt{margin-left:0}.flt .div{display:none}}
 @media (max-width:640px){.kpis,#v-diario .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.hb{grid-template-columns:minmax(0,1fr) auto}.hb .t{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -172,7 +172,10 @@ h4 small{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
     <span class="per" id="perLbl"></span>
     <span class="pill" id="lastLbl"><i></i><span></span></span>
     <span class="sp"></span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="btnWipe" type="button" title="Apaga todos os dias, arquivos e limites carregados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg><span>Limpar tudo</span></button>
     <button class="btn" id="btnLim" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Limites diários</button>
+    </span>
   </header>
 
   <nav class="crumbs" aria-label="Visões">
@@ -499,7 +502,7 @@ function motivos(det) {
 /* ---------- topo ---------- */
 function renderTop() {
   const L = lastDay();
-  $('perLbl').textContent = V.ini ? 'Período selecionado: ' + dmy(V.ini) + ' (' + wd(V.ini) + ') a ' + dmy(V.fim) + ' (' + wd(V.fim) + ')' : 'Sem dados carregados';
+  $('perLbl').textContent = V.ini ? 'Período: ' + dmy(V.ini) + ' (' + wd(V.ini) + ') a ' + dmy(V.fim) + ' (' + wd(V.fim) + ')' : 'Sem dados carregados';
   const d = L ? S.days[L] : null;
   $('lastLbl').querySelector('span').textContent = L ? 'Últimos dados: ' + dmy(L) + (d && d.geradoEm ? ' · gerado ' + d.geradoEm.slice(0, 5) + ' ' + d.geradoEm.slice(11, 16) : '') : 'Nenhum relatório';
   $('dIni').value = V.ini || ''; $('dFim').value = V.fim || '';
@@ -512,7 +515,7 @@ function kpi(t, v, s, c, help) { return '<div class="kpi ' + (c || '') + '"><h3>
 function renderGeral() {
   const rs = rows(), T = totals(rs);
   if (!T.done.length) {
-    $('kpis').innerHTML = ''; $('alerts').innerHTML = '<div class="panel empty"><b>Nenhum dado no período</b>Arraste os relatórios na área acima ou ajuste as datas.</div>';
+    $('kpis').innerHTML = ''; $('alerts').innerHTML = '<div class="panel empty"><b>' + (dataDays().length ? 'Nenhum dado no período' : 'Dashboard vazio') + '</b>' + (dataDays().length ? 'Ajuste as datas ou arraste os relatórios na área acima.' : 'Arraste os RELATORIO_AGENDA_OC_CTV na área acima e cadastre os limites do mês em "Limites diários" (ou arraste a planilha de controle com a aba Forecast).') + '</div>';
     $('finding').textContent = ''; $('perRt').textContent = ''; $('tbl').innerHTML = ''; $('motP').innerHTML = ''; $('tpP').innerHTML = ''; drawChart(); return;
   }
   const M = month(V.fim > lastDay() ? lastDay() : V.fim);
@@ -531,9 +534,16 @@ function renderGeral() {
   const mot = motivos(T.det).filter(m => m[0].startsWith('DTH|') && !m[0].includes('Limpeza'));
   k.push(kpi('Falhas DTH', fmt(T.dth.c), mot.length ? esc(mot[0][0].split('|')[1]) + ' ' + pp(mot[0][1] / T.dth.c, 0) : 'sem detalhe no período', T.dth.c ? 'r' : '', 'Registros DTH com status C (cancelado/falha)'));
   k.push(kpi('Embratel executado', fmt(T.ebtP + T.ebtT), 'parcial ' + fmt(T.ebtP) + ' · total ' + fmt(T.ebtT), '', 'Tipos 920 (parcial) e 921 (total), status X'));
+  if (!T.l) {
+    k[0] = kpi('Desabilitado DTH', fmt(T.real), 'sem limite cadastrado', '', 'Contratos DTH (tipo 60) com status X no período');
+    k[1] = kpi('Desvio', '—', 'cadastre os limites', '');
+    k[4] = kpi('Dias acima do limite', '—', 'cadastre os limites', '');
+  }
+  if (!M.fc) { k[2] = kpi('Forecast ' + MES[+M.m.slice(5, 7) - 1], '—', 'sem limites no mês', ''); k[3] = kpi('Projeção do mês', '—', 'precisa dos limites', ''); }
   $('kpis').innerHTML = k.join('');
 
   const al = [];
+  if (!T.l) al.push(['w', '<b>Sem limites cadastrados</b> para este período. Abra "Limites diários" e preencha o forecast de cada dia (ou arraste a planilha de controle com a aba Forecast) para calcular desvio e projeção.']);
   if (T.dv != null && T.dv > 0.02 && T.done.length > 1) {
     const top = T.done.filter(r => r.l > 0 || r.real > 0).map(r => [r.iso, r.real - r.l]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
     const exc = T.done.reduce((s, r) => s + Math.max(0, r.real - r.l), 0);
@@ -591,11 +601,11 @@ function drawChart() {
   if (!W || !H) return;
   const rs = V.view === 'geral' ? rows() : [];
   const m = V.metric;
-  const leg = { volume: [['var(--lim)', 'Limite'], ['var(--red)', 'Realizado'], ['transparent;border:1.5px dashed var(--mut)', 'Limite a realizar']], desvio: [['var(--ok)', 'até +2%'], ['var(--warn)', '+2% a +10%'], ['var(--red)', 'acima de +10%']], acum: [['var(--red)', 'Realizado acumulado'], ['var(--mut)', 'Limite acumulado'], ['transparent;border:1.5px dashed var(--red)', 'Projeção']], sucesso: [['var(--red)', 'Sucesso DTH (executado ÷ total)']] }[m];
+  const leg = { volume: [['var(--lim)', 'Limite (previsto)'], ['var(--red)', 'Realizado'], ['transparent;border:1.5px dashed var(--mut)', 'Limite a realizar'], ['var(--mut);border-radius:50%', 'Desvio % real x limite']], desvio: [['var(--ok)', 'até +2%'], ['var(--warn)', '+2% a +10%'], ['var(--red)', 'acima de +10%']], acum: [['var(--red)', 'Realizado acumulado'], ['var(--mut)', 'Limite acumulado'], ['transparent;border:1.5px dashed var(--red)', 'Projeção']], sucesso: [['var(--red)', 'Sucesso DTH (executado ÷ total)']] }[m];
   $('leg').innerHTML = leg.map(l => '<span><i style="background:' + l[0] + '"></i>' + l[1] + '</span>').join('');
   $('chTitle').textContent = { volume: 'Desabilitado x limite · DTH', desvio: 'Desvio diário sobre o limite', acum: 'Acumulado do período x limite', sucesso: 'Taxa de sucesso DTH por dia' }[m];
   if (!rs.length) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">Sem dados no período</text>'; return; }
-  const sm = W < 520, L = sm ? 40 : 56, R = m === 'acum' ? (sm ? 12 : 104) : 12, Tp = 22, B = 40;
+  const sm = W < 520, L = sm ? 40 : 56, R = m === 'acum' ? (sm ? 12 : 104) : 12, Tp = m === 'volume' ? 92 : 22, B = 40;
   const iw = W - L - R, ih = H - Tp - B, n = rs.length, bw = iw / n;
   const x0 = i => L + i * bw;
   let g = '', ymax, ymin = 0, fy;
@@ -611,13 +621,19 @@ function drawChart() {
   const step = bw < 30 ? Math.ceil(30 / bw) : 1;
   rs.forEach((r, i) => {
     const cx = x0(i) + bw / 2;
-    if (i % step === 0) g += '<text x="' + cx + '" y="' + (H - B + 16) + '" text-anchor="middle" style="fill:var(--ink)">' + dm(r.iso) + '</text>' + (bw >= 34 ? '<text x="' + cx + '" y="' + (H - B + 30) + '" text-anchor="middle">' + wd(r.iso) + '</text>' : '');
+    if (i % step === 0) g += m === 'volume' && bw >= 34 ? '<text x="' + cx + '" y="' + (H - B + 16) + '" text-anchor="middle" style="fill:var(--ink)">' + wd(r.iso) + '</text><text x="' + cx + '" y="' + (H - B + 30) + '" text-anchor="middle" style="fill:var(--ink);font-weight:600">' + (+r.iso.slice(8)) + '/' + (+r.iso.slice(5, 7)) + '</text>' : '<text x="' + cx + '" y="' + (H - B + 16) + '" text-anchor="middle" style="fill:var(--ink)">' + dm(r.iso) + '</text>' + (bw >= 34 ? '<text x="' + cx + '" y="' + (H - B + 30) + '" text-anchor="middle">' + wd(r.iso) + '</text>' : '');
     if (m === 'volume') {
-      const w = Math.min(26, bw * 0.36), gap = Math.min(3, bw * .04);
-      if (r.fut) { g += '<rect x="' + (cx - w / 2) + '" y="' + fy(r.l) + '" width="' + w + '" height="' + (fy(0) - fy(r.l)) + '" fill="var(--lim2)" stroke="var(--mut)" stroke-dasharray="3 3" rx="2"/>'; return; }
-      g += '<rect x="' + (cx - w - gap / 2) + '" y="' + fy(r.l) + '" width="' + w + '" height="' + Math.max(0, fy(0) - fy(r.l)) + '" fill="var(--lim)" rx="2"/>';
-      g += '<rect x="' + (cx + gap / 2) + '" y="' + fy(r.real) + '" width="' + w + '" height="' + Math.max(0, fy(0) - fy(r.real)) + '" fill="var(--red)" rx="2"/>';
-      if (bw >= 46) g += '<text class="vl" x="' + (cx + gap / 2 + w / 2) + '" y="' + (fy(r.real) - 5) + '" text-anchor="middle">' + (r.real >= 1000 ? (r.real / 1000).toFixed(1).replace('.', ',') + 'k' : r.real) + '</text>';
+      const w = Math.min(30, bw * 0.4), gap = Math.min(2, bw * .03);
+      const lab = (bx, v, inside) => {
+        if (w < 13) return '';
+        const txt = fmt(v), need = txt.length * 6.6 + 10, top = fy(v), bot = fy(0), xm = bx + w / 2;
+        if (bot - top >= need) return '<text x="' + xm + '" y="' + (bot - 6) + '" dy=".35em" transform="rotate(-90 ' + xm + ' ' + (bot - 6) + ')" style="fill:' + inside + ';font-size:11.5px;font-weight:600">' + txt + '</text>';
+        return '<text class="vl" x="' + xm + '" y="' + (top - 5) + '" dy=".35em" transform="rotate(-90 ' + xm + ' ' + (top - 5) + ')">' + txt + '</text>';
+      };
+      if (r.fut) { const bx = cx - w / 2; g += '<rect x="' + bx + '" y="' + fy(r.l) + '" width="' + w + '" height="' + (fy(0) - fy(r.l)) + '" fill="var(--lim2)" stroke="var(--mut)" stroke-dasharray="3 3" rx="2"/>' + lab(bx, r.l, 'var(--ink)'); return; }
+      const bl = cx - w - gap / 2, br = cx + gap / 2;
+      g += '<rect x="' + bl + '" y="' + fy(r.l) + '" width="' + w + '" height="' + Math.max(0, fy(0) - fy(r.l)) + '" fill="var(--lim)" rx="2"/>' + lab(bl, r.l, '#3a332d');
+      g += '<rect x="' + br + '" y="' + fy(r.real) + '" width="' + w + '" height="' + Math.max(0, fy(0) - fy(r.real)) + '" fill="var(--red)" rx="2"/>' + lab(br, r.real, '#fff');
     }
     if (m === 'desvio' && r.d && r.l) {
       const dv = (r.real - r.l) / r.l, w = Math.min(30, bw * .56), col = { r: 'var(--red)', y: 'var(--warn)', g: 'var(--ok)' }[cls(dv)];
@@ -630,6 +646,17 @@ function drawChart() {
       else if (!r.fut) g += '<text x="' + cx + '" y="' + (fy(0) - 6) + '" text-anchor="middle" style="font-size:10px">' + (bw >= 34 ? 's/ det.' : '·') + '</text>';
     }
   });
+  if (m === 'volume') {
+    const pts = rs.map((r, i) => r.d && r.l ? [x0(i) + bw / 2, (r.real - r.l) / r.l] : null).filter(Boolean);
+    if (pts.length) {
+      const y0 = 30, y1 = Tp - 22, mx = Math.max(...pts.map(p => p[1])), mn = Math.min(...pts.map(p => p[1])), sp = (mx - mn) || 1;
+      const py = v => y1 - (v - mn) / sp * (y1 - y0);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (Tp - 8) + '" y2="' + (Tp - 8) + '" stroke="var(--line)"/>';
+      g += '<text x="' + (L - 6) + '" y="' + (y0 - 14) + '" text-anchor="end" style="font-size:10.5px">Desvio</text>';
+      g += '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + py(p[1]).toFixed(1)).join('') + '" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="4 3"/>';
+      pts.forEach(p => { const c = { r: 'var(--red)', y: 'var(--warn)', g: 'var(--ok)' }[cls(p[1])]; g += '<circle cx="' + p[0] + '" cy="' + py(p[1]) + '" r="4" fill="' + c + '" stroke="var(--card)" stroke-width="1.5"/>' + (bw >= 36 ? '<text class="vl" x="' + p[0] + '" y="' + (py(p[1]) - 9) + '" text-anchor="middle" style="fill:' + (cls(p[1]) === 'r' ? 'var(--red)' : 'var(--ink)') + '">' + (Math.round(p[1] * 100) === 0 ? '0%' : pct(p[1], 0)) + '</text>' : ''); });
+    }
+  }
   if (m === 'acum') {
     const px = i => x0(i) + bw / 2;
     const path = (arr, f) => arr.map((c, i) => f(c) == null ? null : [px(i), fy(f(c))]).filter(Boolean).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
@@ -856,6 +883,13 @@ $('dataReset').onclick = function () {
   if (!this.dataset.arm) { this.dataset.arm = '1'; this.textContent = 'Confirmar: apagar tudo?'; this.classList.add('on'); setTimeout(() => { delete this.dataset.arm; this.textContent = 'Limpar dados carregados'; this.classList.remove('on'); }, 4000); return; }
   S = { days: {}, limits: S.limits, files: [] }; save(); delete this.dataset.arm; this.textContent = 'Limpar dados carregados'; this.classList.remove('on');
   $('limSheet').hidden = true; applyQuick('mes'); renderAll(); toast('Dados apagados. Os limites foram mantidos.');
+};
+$('btnWipe').onclick = function () {
+  const sp = this.querySelector('span');
+  if (!this.dataset.arm) { this.dataset.arm = '1'; sp.textContent = 'Confirmar: apagar tudo?'; this.classList.add('on'); clearTimeout(this.t); this.t = setTimeout(() => { delete this.dataset.arm; sp.textContent = 'Limpar tudo'; this.classList.remove('on'); }, 4000); return; }
+  clearTimeout(this.t); delete this.dataset.arm; sp.textContent = 'Limpar tudo'; this.classList.remove('on');
+  S = { days: {}, limits: {}, files: [] }; save(); V.sel = null; applyQuick('mes'); renderAll();
+  toast('Tudo apagado. Arraste os relatórios e cadastre os limites em "Limites diários".');
 };
 const figRO = new ResizeObserver(() => { if (V.view === 'geral') drawChart(); });
 figRO.observe($('chart'));
