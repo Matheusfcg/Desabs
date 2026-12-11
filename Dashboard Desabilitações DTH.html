@@ -333,7 +333,19 @@ function aggregate(header, rows, meta) {
   ['ST_STATUS_EXECUCAO', 'ID_TIPO_SOLIC', 'DH_EXECUCAO'].forEach(k => {
     if (H[k] == null) throw new Error('coluna ' + k + ' não encontrada');
   });
-  const g = (r, k) => (H[k] == null || r[H[k]] == null) ? '' : String(r[H[k]]).trim();
+  /* Datas vindas do Excel (.xlsb/.xlsx) chegam como número de série e com dia/mês trocados
+     (07/12 vira 12/07, porque o Excel leu como mês/dia). Aqui desfazemos a troca e devolvemos dd/mm/aaaa hh:mm:ss.
+     Datas que já vêm como texto (dia maior que 12) estão certas e não mudam. */
+  const DATAS = { DH_EXECUCAO: 1, DH_INCLUSAO: 1, DH_AGENDA: 1 };
+  const serialBR = n => {
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.round(n * 864e5)), p2 = x => String(x).padStart(2, '0');
+    return p2(d.getUTCMonth() + 1) + '/' + p2(d.getUTCDate()) + '/' + d.getUTCFullYear() + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds());
+  };
+  const g = (r, k) => {
+    if (H[k] == null || r[H[k]] == null) return '';
+    const v = r[H[k]];
+    return (DATAS[k] && typeof v === 'number' && v > 30000 && v < 80000) ? serialBR(v) : String(v).trim();
+  };
   const dates = {};
   rows.forEach(r => { const d = brToISO(g(r, 'DH_EXECUCAO')); if (d) inc(dates, d); });
   let ref = Object.keys(dates).sort((a, b) => dates[b] - dates[a])[0] || meta.refGuess || null;
